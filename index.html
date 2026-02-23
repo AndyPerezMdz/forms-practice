@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Ciber-Ciudadanos</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main class="form-container">
+      <h1>Registro de Ciber-Ciudadanos</h1>
+      
+      <form 
+        @submit.prevent="onSubmit" 
+        class="register-form"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="username">Usuario</label>
+          <input
+            id="username"
+            v-model.trim="form.username"
+            type="text"
+            required
+            minlength="3"
+            maxlength="30"
+            placeholder="Nombre de usuario único"
+            :class="{ 'invalid': errors.username }"
+            @blur="validateUsername"
+          >
+          <span v-if="errors.username" class="error-msg">{{ errors.username }}</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            v-model.trim="form.email"
+            type="email"
+            required
+            placeholder="tu@email.com"
+            :class="{ 'invalid': errors.email }"
+            @blur="validateEmail"
+          >
+          <span v-if="errors.email" class="error-msg">{{ errors.email }}</span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            v-model="form.password"
+            type="password"
+            required
+            minlength="8"
+            placeholder="Mín. 8 caracteres, 1 mayúscula y 1 número"
+            :class="{ 'invalid': errors.password }"
+            @input="validatePassword"
+          >
+          <span v-if="errors.password" class="error-msg">{{ errors.password }}</span>
+        </div>
+
+        <div class="form-group">
+          <label for="passwordConfirm">Confirmar contraseña</label>
+          <input
+            id="passwordConfirm"
+            v-model="form.passwordConfirm"
+            type="password"
+            required
+            placeholder="Repite la contraseña"
+            :class="{ 'invalid': errors.passwordConfirm }"
+            @input="validatePasswordConfirm"
+          >
+          <span v-if="errors.passwordConfirm" class="error-msg">{{ errors.passwordConfirm }}</span>
+        </div>
+
+        <div class="form-group captcha-group">
+          <label>Prueba de humanidad</label>
+          <p class="captcha-question">{{ captcha.question || 'Cargando...' }}</p>
+          <input
+            v-model.trim="form.captchaAnswer"
+            type="text"
+            inputmode="numeric"
+            placeholder="Tu respuesta"
+            :class="{ 'invalid': errors.captcha }"
+            @input="errors.captcha = ''"
+          >
+          <button type="button" class="btn-refresh" @click="fetchCaptcha" :disabled="captcha.loading" title="Generar nuevo desafío">
+            {{ captcha.loading ? '...' : '🔄 Nuevo' }}
+          </button>
+          <span v-if="errors.captcha" class="error-msg">{{ errors.captcha }}</span>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-submit"
+          :disabled="!isFormValid"
+        >
+          Registrarse
+        </button>
+      </form>
+
+      <p v-if="submitMessage" :class="submitMessage.success ? 'success' : 'error'" class="submit-msg">
+        {{ submitMessage.text }}
+      </p>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

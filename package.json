@@ -1,0 +1,14 @@
+{
+  "name": "ciber-ciudadanos",
+  "version": "1.0.0",
+  "description": "Registro de Ciber-Ciudadanos - Práctica validación formularios",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.6.0",
+    "express": "^4.21.0"
+  }
+}
